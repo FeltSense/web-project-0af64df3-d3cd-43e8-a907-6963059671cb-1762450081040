@@ -1,0 +1,80 @@
+{
+  "componentsToGenerate": [
+    "Navigation",
+    "Hero",
+    "FeaturedProjects",
+    "ServicesGrid",
+    "ClientLogos",
+    "Testimonials",
+    "TeamHighlight",
+    "AboutStory",
+    "TeamBios",
+    "CompanyValues",
+    "Timeline",
+    "ServiceCategories",
+    "ProcessSection",
+    "PricingTiers",
+    "PortfolioGrid",
+    "ProjectCard",
+    "CaseStudy",
+    "ContactForm",
+    "Footer"
+  ],
+  "estimatedChallenges": [
+    {
+      "component": "Navigation",
+      "challenge": "Multi-page navigation with active state indication and mobile menu",
+      "mitigation": "Use Next.js Link component with pathname detection for active states. Implement hamburger menu with state management for mobile."
+    },
+    {
+      "component": "FeaturedProjects",
+      "challenge": "Image-heavy carousel with smooth transitions and performance",
+      "mitigation": "Use Next.js Image component with priority loading for above-fold images. Implement simple CSS transitions instead of heavy animation libraries."
+    },
+    {
+      "component": "PortfolioGrid",
+      "challenge": "Filterable grid with category switching and layout shifts",
+      "mitigation": "Use CSS Grid with fixed aspect ratios. Implement filter state with smooth opacity transitions. Pre-render all items and toggle visibility."
+    },
+    {
+      "component": "TeamBios",
+      "challenge": "Multiple team member cards with images and expandable details",
+      "mitigation": "Use map() over team data array with proper keys. Consider modal or accordion pattern for expanded bios."
+    },
+    {
+      "component": "ContactForm",
+      "challenge": "Multi-step form with validation and service selection",
+      "mitigation": "Use controlled components with useState for form data. Implement step navigation with progress indicator. Add client-side validation."
+    },
+    {
+      "component": "Testimonials",
+      "challenge": "Auto-rotating carousel with manual controls and responsive layout",
+      "mitigation": "Use useEffect for auto-rotation timer. Implement prev/next buttons with index state management. Ensure touch-friendly on mobile."
+    },
+    {
+      "component": "ServicesGrid",
+      "challenge": "Consistent card heights with varying content lengths",
+      "mitigation": "Use CSS Grid with minmax() for flexible but consistent sizing. Truncate descriptions with 'Read more' links to services page."
+    },
+    {
+      "component": "CaseStudy",
+      "challenge": "Rich content layout with images, metrics, and testimonials",
+      "mitigation": "Create flexible section components that can be composed. Use Next.js Image for optimized loading. Structure data clearly in props."
+    }
+  ],
+  "fixerContext": {
+    "expectedStructure": "Simple Next.js app. Components in components/ folder at root. app/page.tsx imports from ../components/",
+    "importPaths": "Use '../components/ComponentName' from app/page.tsx",
+    "commonIssues": [
+      "Missing 'use client' directive on interactive components (Navigation mobile menu, ContactForm, PortfolioGrid filters, Testimonials carousel)",
+      "Import path mismatches - ensure all imports use '../components/' from app/page.tsx",
+      "Image optimization - verify Next.js Image component usage with proper width/height",
+      "Key props on mapped items - ensure unique keys for team members, projects, testimonials",
+      "Link components - use Next.js Link for internal navigation between pages",
+      "State management - useState for form inputs, filters, carousel index, mobile menu toggle",
+      "Responsive design - ensure mobile-first approach with proper breakpoints",
+      "Color consistency - verify same color variables used across all components",
+      "Typography hierarchy - consistent heading sizes and font weights across pages"
+    ]
+  }
+}
